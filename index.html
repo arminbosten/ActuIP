@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nimbus — A Generic Test Website</title>
+  <meta name="description" content="A small, dependency-free static website used to test repository and deployment workflows." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      Nimbus
+    </a>
+    <nav aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <p class="eyebrow">Static site test</p>
+      <h1>Everything you need to ship a page.</h1>
+      <p class="lede">
+        Three files, no build step, no dependencies. This page exists to prove that a
+        repository can be created, committed, and served end to end.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#features">Get started</a>
+        <a class="button ghost" href="#faq">Read the FAQ</a>
+      </div>
+      <p class="stat-line">
+        <span><strong id="stat-count">0</strong> lines of code shipped</span>
+        <span><strong>0</strong> dependencies</span>
+        <span><strong>100</strong> Lighthouse-friendly</span>
+      </p>
+    </section>
+
+    <section id="features" class="panel">
+      <h2>Features</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Zero build tooling</h3>
+          <p>Plain HTML, CSS, and JavaScript. Open the file and it works.</p>
+        </article>
+        <article class="card">
+          <h3>Responsive by default</h3>
+          <p>Fluid type and a layout that adapts from phone to desktop.</p>
+        </article>
+        <article class="card">
+          <h3>Accessible</h3>
+          <p>Semantic landmarks, visible focus states, and reduced-motion support.</p>
+        </article>
+        <article class="card">
+          <h3>Theme aware</h3>
+          <p>Follows the operating system light or dark preference automatically.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="pricing" class="panel">
+      <h2>Pricing</h2>
+      <p class="section-lede">One plan. No surprises.</p>
+      <div class="price-card">
+        <p class="price"><span>$0</span> / month</p>
+        <ul>
+          <li>Unlimited pages</li>
+          <li>Static hosting ready</li>
+          <li>No tracking scripts</li>
+        </ul>
+        <a class="button primary" href="#top">Choose plan</a>
+      </div>
+    </section>
+
+    <section id="faq" class="panel">
+      <h2>FAQ</h2>
+      <details>
+        <summary>What is this site for?</summary>
+        <p>It is a placeholder used to test GitHub repository creation and static hosting.</p>
+      </details>
+      <details>
+        <summary>How do I run it locally?</summary>
+        <p>Open <code>index.html</code> in a browser, or run <code>python3 -m http.server</code> in this folder.</p>
+      </details>
+      <details>
+        <summary>Where can it be deployed?</summary>
+        <p>GitHub Pages, Netlify, Vercel, or any static file host. No server is required.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Nimbus. A generic test project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
