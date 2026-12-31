@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="ActuIP">
+  <rect width="32" height="32" rx="7" fill="#1f5f4e"/>
+  <path d="M16 7 25 25h-4.2l-1.4-3h-6.8l-1.4 3H7L16 7Z" fill="#ffffff" fill-rule="evenodd"/>
+  <path d="M16 15.6 18.1 20h-4.2L16 15.6Z" fill="#1f5f4e"/>
+</svg>

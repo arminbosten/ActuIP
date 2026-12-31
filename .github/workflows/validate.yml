@@ -27,16 +27,33 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re, sys
+
           html = open("index.html", encoding="utf-8").read()
-          refs = re.findall(r'(?:href|src)="([^"]+)"', html)
-          refs = [r for r in refs if not r.startswith(("#", "mailto:"))]
-          external = [r for r in refs if r.startswith(("http://", "https://"))]
+
+          # Only resources the browser fetches count as dependencies. A canonical
+          # or <a href> pointing at another site is metadata, not a request.
+          FETCHING_LINK_RELS = {
+              "stylesheet", "icon", "shortcut icon", "apple-touch-icon",
+              "preload", "modulepreload", "manifest",
+          }
+
+          refs = []
+          for tag in re.findall(r"<\s*[a-zA-Z][^>]*>", html):
+              name = re.match(r"<\s*([a-zA-Z0-9-]+)", tag).group(1).lower()
+              attrs = {k.lower(): v for k, v in re.findall(r'([a-zA-Z-]+)="([^"]*)"', tag)}
+              if name == "link":
+                  if attrs.get("rel", "").strip().lower() in FETCHING_LINK_RELS and "href" in attrs:
+                      refs.append(attrs["href"])
+              elif name in {"script", "img", "iframe", "source"} and "src" in attrs:
+                  refs.append(attrs["src"])
+
+          external = [r for r in refs if r.startswith(("http://", "https://", "//"))]
           missing = [r for r in refs if r not in external and not os.path.isfile(r)]
           if missing:
               sys.exit("missing local files: %s" % missing)
           if external:
               sys.exit("page must not depend on external resources: %s" % external)
-          print("%d local references resolve, no external requests" % len(refs))
+          print("%d referenced files resolve, no external requests" % len(refs))
           PY
 
       - name: Check CSS braces balance
