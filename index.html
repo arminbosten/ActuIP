@@ -3,97 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nimbus — A Generic Test Website</title>
-  <meta name="description" content="A small, dependency-free static website used to test repository and deployment workflows.">
+  <title>ActuIP — Actuarial work in intellectual property</title>
+  <meta name="description" content="ActuIP is where I publish my work as an actuary in intellectual property: a master's thesis, a short article, and code you can run.">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="#top">
       <span class="brand-mark" aria-hidden="true"></span>
-      Nimbus
+      ActuIP
     </a>
     <nav aria-label="Main">
-      <a href="#features">Features</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#faq">FAQ</a>
+      <a href="#work">Work</a>
+      <a href="#writing">Writing</a>
+      <a href="#lab">Lab</a>
+      <a href="#about">About</a>
     </nav>
   </header>
 
   <main id="top">
     <section class="hero">
-      <p class="eyebrow">Static site test</p>
-      <h1>Everything you need to ship a page.</h1>
+      <p class="eyebrow">Actuary · Intellectual property</p>
+      <h1>Actuarial thinking, applied to intellectual property.</h1>
       <p class="lede">
-        Three files, no build step, no dependencies. This page exists to prove that a
-        repository can be created, committed, and served end to end.
+        ActuIP is my working notebook in public: a master's thesis, a short article
+        about it, and code you can run. All three are in progress and will be published here.
       </p>
       <div class="hero-actions">
-        <a class="button primary" href="#features">Get started</a>
-        <a class="button ghost" href="#faq">Read the FAQ</a>
+        <a class="button primary" href="#work">See the work</a>
+        <a class="button ghost" href="#about">About me</a>
       </div>
       <p class="stat-line">
-        <span><strong id="stat-count">0</strong> lines of code shipped</span>
-        <span><strong>0</strong> dependencies</span>
-        <span><strong>100</strong> Lighthouse-friendly</span>
+        <span><strong>Thesis</strong> in progress</span>
+        <span><strong>Article</strong> in progress</span>
+        <span><strong>Code</strong> in progress</span>
       </p>
     </section>
 
-    <section id="features" class="panel">
-      <h2>Features</h2>
+    <section id="work" class="panel">
+      <h2>The work</h2>
+      <p class="section-lede">Three pieces, one argument, published as each is finished.</p>
       <div class="grid">
         <article class="card">
-          <h3>Zero build tooling</h3>
-          <p>Plain HTML, CSS, and JavaScript. Open the file and it works.</p>
+          <p class="badge">In progress</p>
+          <h3>Master's thesis</h3>
+          <p>
+            The full treatment: how actuarial methods can be brought to bear on
+            intellectual property, with scope, method, and results documented end to end.
+          </p>
         </article>
         <article class="card">
-          <h3>Responsive by default</h3>
-          <p>Fluid type and a layout that adapts from phone to desktop.</p>
+          <p class="badge">In progress</p>
+          <h3>Short article</h3>
+          <p>
+            The condensed version of the thesis, written for readers who want the
+            core argument without the full text.
+          </p>
         </article>
         <article class="card">
-          <h3>Accessible</h3>
-          <p>Semantic landmarks, visible focus states, and reduced-motion support.</p>
-        </article>
-        <article class="card">
-          <h3>Theme aware</h3>
-          <p>Follows the operating system light or dark preference automatically.</p>
+          <p class="badge">In progress</p>
+          <h3>Code</h3>
+          <p>
+            A reproducible implementation of the thesis methods, released openly
+            so the results can be checked and extended.
+          </p>
         </article>
       </div>
     </section>
 
-    <section id="pricing" class="panel">
-      <h2>Pricing</h2>
-      <p class="section-lede">One plan. No surprises.</p>
-      <div class="price-card">
-        <p class="price"><span>$0</span> / month</p>
-        <ul>
-          <li>Unlimited pages</li>
-          <li>Static hosting ready</li>
-          <li>No tracking scripts</li>
-        </ul>
-        <a class="button primary" href="#top">Choose plan</a>
-      </div>
+    <section id="writing" class="panel">
+      <h2>Writing</h2>
+      <p class="section-lede">
+        Articles and notes on actuarial practice in intellectual property.
+      </p>
+      <p class="empty">
+        Nothing published yet — the first piece will be the short article from the
+        thesis. This list fills in as work goes out.
+      </p>
     </section>
 
-    <section id="faq" class="panel">
-      <h2>FAQ</h2>
-      <details>
-        <summary>What is this site for?</summary>
-        <p>It is a placeholder used to test GitHub repository creation and static hosting.</p>
-      </details>
-      <details>
-        <summary>How do I run it locally?</summary>
-        <p>Open <code>index.html</code> in a browser, or run <code>python3 -m http.server</code> in this folder.</p>
-      </details>
-      <details>
-        <summary>Where can it be deployed?</summary>
-        <p>GitHub Pages, Netlify, Vercel, or any static file host. No server is required.</p>
-      </details>
+    <section id="lab" class="panel">
+      <h2>Lab</h2>
+      <p class="section-lede">
+        Small programs and animations, running in the browser, that make the ideas
+        easier to see than to describe.
+      </p>
+      <ul class="lab-list">
+        <li>
+          <strong>Renewal and annuity decisions</strong>
+          <span>What a patent holder's renewal choice looks like as a model.</span>
+        </li>
+        <li>
+          <strong>Risk and value in IP-backed assets</strong>
+          <span>Where actuarial reasoning meets valuation and risk transfer.</span>
+        </li>
+        <li>
+          <strong>Outcome distributions</strong>
+          <span>How the shape of possible outcomes changes the decision.</span>
+        </li>
+      </ul>
+      <p class="empty">First experiment in progress. Nothing to run here yet.</p>
+    </section>
+
+    <section id="about" class="panel">
+      <h2>About</h2>
+      <p>
+        I'm an actuary working in intellectual property: the place where long-tailed
+        uncertainty, valuation, and legal rights meet. Actuaries are trained to price
+        and reserve for events that may never happen, which is exactly the shape of
+        most IP problems.
+      </p>
+      <p>
+        ActuIP is where that work becomes visible. The thesis carries the argument,
+        the article carries it further, and the code lets you test it yourself.
+      </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> Nimbus. A generic test project.</p>
+    <p>&copy; <span id="year"></span> ActuIP.</p>
   </footer>
 
   <script src="script.js"></script>
