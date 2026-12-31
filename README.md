@@ -21,6 +21,7 @@ index.html    page structure, copy, and social metadata
 styles.css    all styling, light and dark via prefers-color-scheme
 script.js     footer year and scroll reveals
 favicon.svg   tab icon, reusing the site accent colour
+scripts/      repository checks that run in CI and locally
 ```
 
 No build step, no dependencies, no external requests.
@@ -36,8 +37,24 @@ python3 -m http.server 8000
 ## Validation
 
 Every push to `main` and every pull request runs
-`.github/workflows/validate.yml`, which checks HTML validity, that local
-references resolve, CSS brace balance, and JavaScript syntax.
+`.github/workflows/validate.yml`. It checks every HTML page, not just the
+home page, so new articles and demos are covered as soon as they land:
+
+- HTML validity for all `*.html` (`html-validate`)
+- CSS validity for all `*.css` (`csstree-validator`, catches unknown
+  properties and invalid values)
+- JavaScript syntax for all `*.js`
+- `scripts/check_site.py`: every referenced file exists, no page fetches an
+  external resource, and no `#fragment` link is dead — in-page or across pages
+
+Run the same checks locally:
+
+```bash
+python3 scripts/check_site.py
+npx --yes html-validate@11.30.0 $(git ls-files '*.html')
+npx --yes csstree-validator@4 $(git ls-files '*.css')
+node --check script.js
+```
 
 ## Deployment
 
