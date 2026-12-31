@@ -1,0 +1,52 @@
+name: Validate site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate HTML, CSS, and JS
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate HTML
+        run: npx --yes html-validate@11.30.0 index.html
+
+      - name: Check references resolve
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          html = open("index.html", encoding="utf-8").read()
+          refs = re.findall(r'(?:href|src)="([^"]+)"', html)
+          refs = [r for r in refs if not r.startswith(("#", "mailto:"))]
+          external = [r for r in refs if r.startswith(("http://", "https://"))]
+          missing = [r for r in refs if r not in external and not os.path.isfile(r)]
+          if missing:
+              sys.exit("missing local files: %s" % missing)
+          if external:
+              sys.exit("page must not depend on external resources: %s" % external)
+          print("%d local references resolve, no external requests" % len(refs))
+          PY
+
+      - name: Check CSS braces balance
+        run: |
+          python3 - <<'PY'
+          css = open("styles.css", encoding="utf-8").read()
+          if css.count("{") != css.count("}"):
+              raise SystemExit("unbalanced braces in styles.css")
+          print("styles.css: %d rule blocks, braces balanced" % css.count("{"))
+          PY
+
+      - name: Check JavaScript syntax
+        run: node --check script.js
