@@ -21,49 +21,27 @@ jobs:
           node-version: "24"
 
       - name: Validate HTML
-        run: npx --yes html-validate@11.30.0 index.html
-
-      - name: Check references resolve
         run: |
-          python3 - <<'PY'
-          import os, re, sys
+          mapfile -t pages < <(find . -name '*.html' -not -path './.git/*' -not -path './node_modules/*')
+          if [ ${#pages[@]} -eq 0 ]; then echo "no HTML pages found"; exit 1; fi
+          printf '  %s\n' "${pages[@]}"
+          npx --yes html-validate@11.30.0 "${pages[@]}"
 
-          html = open("index.html", encoding="utf-8").read()
+      - name: Check references and fragments
+        run: python3 scripts/check_site.py
 
-          # Only resources the browser fetches count as dependencies. A canonical
-          # or <a href> pointing at another site is metadata, not a request.
-          FETCHING_LINK_RELS = {
-              "stylesheet", "icon", "shortcut icon", "apple-touch-icon",
-              "preload", "modulepreload", "manifest",
-          }
-
-          refs = []
-          for tag in re.findall(r"<\s*[a-zA-Z][^>]*>", html):
-              name = re.match(r"<\s*([a-zA-Z0-9-]+)", tag).group(1).lower()
-              attrs = {k.lower(): v for k, v in re.findall(r'([a-zA-Z-]+)="([^"]*)"', tag)}
-              if name == "link":
-                  if attrs.get("rel", "").strip().lower() in FETCHING_LINK_RELS and "href" in attrs:
-                      refs.append(attrs["href"])
-              elif name in {"script", "img", "iframe", "source"} and "src" in attrs:
-                  refs.append(attrs["src"])
-
-          external = [r for r in refs if r.startswith(("http://", "https://", "//"))]
-          missing = [r for r in refs if r not in external and not os.path.isfile(r)]
-          if missing:
-              sys.exit("missing local files: %s" % missing)
-          if external:
-              sys.exit("page must not depend on external resources: %s" % external)
-          print("%d referenced files resolve, no external requests" % len(refs))
-          PY
-
-      - name: Check CSS braces balance
+      - name: Validate CSS
         run: |
-          python3 - <<'PY'
-          css = open("styles.css", encoding="utf-8").read()
-          if css.count("{") != css.count("}"):
-              raise SystemExit("unbalanced braces in styles.css")
-          print("styles.css: %d rule blocks, braces balanced" % css.count("{"))
-          PY
+          mapfile -t sheets < <(find . -name '*.css' -not -path './.git/*' -not -path './node_modules/*')
+          if [ ${#sheets[@]} -eq 0 ]; then echo "no stylesheets found"; exit 1; fi
+          printf '  %s\n' "${sheets[@]}"
+          npx --yes csstree-validator@4 "${sheets[@]}"
 
       - name: Check JavaScript syntax
-        run: node --check script.js
+        run: |
+          mapfile -t sources < <(find . -name '*.js' -not -path './.git/*' -not -path './node_modules/*')
+          if [ ${#sources[@]} -eq 0 ]; then echo "no scripts found"; exit 1; fi
+          for f in "${sources[@]}"; do
+            echo "  $f"
+            node --check "$f"
+          done
