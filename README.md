@@ -2,6 +2,9 @@
 
 Actuarial work in intellectual property.
 
+Live at <https://arminbosten.github.io/ActuIP/> — note the capital letters, the
+Pages path is case sensitive.
+
 ActuIP is a static site that collects three pieces of work in progress:
 
 - **Master's thesis** — the full actuarial treatment
@@ -37,4 +40,6 @@ references resolve, CSS brace balance, and JavaScript syntax.
 
 ## Deployment
 
-GitHub Pages serves `main` from the repository root.
+GitHub Pages serves `main` from the repository root at
+<https://arminbosten.github.io/ActuIP/>. Moving or renaming the repository
+changes that URL, because the Pages path follows the repository name.
