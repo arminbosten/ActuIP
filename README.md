@@ -17,9 +17,10 @@ programs and animations that make the ideas easier to see.
 ## Structure
 
 ```text
-index.html    page structure and copy
+index.html    page structure, copy, and social metadata
 styles.css    all styling, light and dark via prefers-color-scheme
 script.js     footer year and scroll reveals
+favicon.svg   tab icon, reusing the site accent colour
 ```
 
 No build step, no dependencies, no external requests.
