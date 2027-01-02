@@ -18,6 +18,7 @@ programs and animations that make the ideas easier to see.
 
 ```text
 index.html    page structure, copy, and social metadata
+thesis.html   the thesis, linked from the Master's thesis card
 404.html      served by Pages for unknown URLs, with its own copy
 styles.css    all styling, light and dark via prefers-color-scheme
 script.js     footer year and scroll reveals
